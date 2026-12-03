@@ -64,6 +64,7 @@ object HookConfig {
 
     /** SystemUI status bar. */
     const val KEY_SB_SHOW_SECONDS: String = "sb_show_seconds"
+    const val KEY_SB_HIDE_NOTIFICATION_ICONS: String = "sb_hide_notification_icons"
     const val KEY_SB_HIDE_BATTERY_PERCENT: String = "sb_hide_battery_percent"
     const val KEY_SB_HIDE_VOLTE: String = "sb_hide_volte"
     const val KEY_SB_IOS_ICONS: String = "sb_ios_icons"
@@ -361,6 +362,7 @@ object HookConfig {
     const val DEFAULT_DOCK_ICONS: Int = 6
 
     const val DEFAULT_SB_SHOW_SECONDS: Boolean = true
+    const val DEFAULT_SB_HIDE_NOTIFICATION_ICONS: Boolean = false
     const val DEFAULT_SB_HIDE_BATTERY_PERCENT: Boolean = false
     const val DEFAULT_SB_HIDE_VOLTE: Boolean = true
     const val DEFAULT_SB_IOS_ICONS: Boolean = false

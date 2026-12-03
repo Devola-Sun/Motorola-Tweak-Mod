@@ -32,7 +32,9 @@ host's effective settings can be checked separately from the settings app.
 
 The app uses four bottom tabs: **ホーム / 機能 / ログ / その他**.  
 The **機能** tab is the per-app hub for `com.motorola.launcher3` and
-`com.android.systemui`; each card opens that app's dedicated settings screen.
+`com.android.systemui`; tap a row to open its settings menu. Each category opens
+a dedicated settings screen. The restart icon in the toolbar offers the action
+for the current settings screen.
 The **ログ** tab reads the module's logcat output through root and can refresh
 or clear the displayed view.
 
@@ -112,6 +114,7 @@ KernelSU/SukiSU/Magisk if `su` is hidden from its process.
 | Key | Default | Description |
 |---|---|---|
 | `sb_show_seconds` | `true` | Show seconds in the status-bar clock |
+| `sb_hide_notification_icons` | `false` | Hide notification icons in the status bar |
 | `sb_hide_battery_percent` | `false` | Hide the battery percentage |
 | `sb_hide_volte` | `true` | Hide VoLTE/VoWiFi/NFC/HD rows |
 | `sb_ios_icons` | `false` | iOS-style Wi-Fi/cellular icons |
@@ -250,14 +253,17 @@ media play/pause, expanded notifications and scrolling, unlock/bouncer,
 always-on display, and fold/unfold. Check `LockClock` log entries for missing
 compatibility entry points; missing hooks leave the original behavior intact.
 
-The **通知バーの並び替え** section lets you drag status bar elements within the
+The **ステータスバーの並び替え** section lets you drag status bar elements within the
 left or right group and move them to the other side with the ⇄ button. The
 clock, notification icons, ongoing activity, user switcher, battery, Wi-Fi, and
 mobile signal are listed separately; Wi-Fi and mobile are ordered inside the
 status icon cluster, while the battery is placed independently. Restart
 SystemUI after changing the order.
 
-Use **SystemUIを再起動して反映** after changing SystemUI options.
+**SystemUI → ステータスバー → 通知アイコンを非表示** hides the notification icons
+in the collapsed status bar without removing notifications from the shade.
+It is off by default. After turning it on or off, open the restart menu in the
+toolbar and choose **SystemUIを再起動して反映**.
 
 **通知・メディアカード → サイレント通知を格納しない** is opt-in. It moves
 the ROM's minimized notification section into the regular silent-card section

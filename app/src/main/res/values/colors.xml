@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- LuckyTool-inspired dark palette. -->
-    <color name="app_background">#0B0F16</color>
-    <color name="app_surface">#141B24</color>
-    <color name="app_surface_high">#1A2330</color>
-    <color name="app_outline">#263241</color>
-    <color name="app_text">#E8EEF7</color>
-    <color name="app_text_secondary">#9AA8BA</color>
+    <color name="app_background">#10141D</color>
+    <color name="app_surface">#171C27</color>
+    <color name="app_surface_high">#242B3A</color>
+    <color name="app_navigation">#1B1E2A</color>
+    <color name="app_nav_indicator">#3D4362</color>
+    <color name="app_nav_active">#E1E4FF</color>
+    <color name="app_outline">#303745</color>
+    <color name="app_text">#EBEDF5</color>
+    <color name="app_text_secondary">#BAC0CE</color>
 
     <color name="brand_blue">#A8C7FA</color>
     <color name="brand_blue_dark">#0B0F16</color>

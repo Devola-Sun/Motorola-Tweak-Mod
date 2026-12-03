@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.highcapable.yukihookapi.hook.type.android.ViewClass
+import com.motolauncher.mod.ErrorLogger
 import com.motolauncher.mod.HookConfig
 
 /**
@@ -44,8 +45,17 @@ object StatusBarOrderHook : YukiBaseHooker() {
                     emptyParam()
                 }
                 afterHook {
-                    runCatching { applyOrder(instance as? View) }
+                    val root = instance as? View ?: return@afterHook
+                    runCatching { applyOrder(root) }
                         .onFailure { Log.w(TAG, "Failed to apply status bar order", it) }
+                    runCatching {
+                        if (HookConfig.safeGetBoolean(
+                                modulePrefs,
+                                HookConfig.KEY_SB_HIDE_NOTIFICATION_ICONS,
+                                HookConfig.DEFAULT_SB_HIDE_NOTIFICATION_ICONS
+                            )
+                        ) StatusBarNotificationIcons.hideOn(root)
+                    }.onFailure { ErrorLogger.log(TAG, "Failed to hide status bar notification icons", it) }
                 }
             }
 

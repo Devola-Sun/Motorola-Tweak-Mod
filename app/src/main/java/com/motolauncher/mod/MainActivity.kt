@@ -8,12 +8,12 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.View
-import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
@@ -108,13 +108,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var coverDockHeightValue: TextView
     private lateinit var coverDockWidthValue: TextView
     private lateinit var coverDockSizeValue: TextView
-    private lateinit var softRebootButton: Button
     private lateinit var restartMenuButton: View
 
     private lateinit var statusText: TextView
     private lateinit var restartButton: Button
     private lateinit var clearCacheButton: Button
-    private lateinit var restartSystemUiButton: Button
     private lateinit var appearanceShortcutButton: Button
     private lateinit var systemUiShortcutButton: Button
 
@@ -130,8 +128,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var textOverviewDock: TextView
     private lateinit var textOverviewFolder: TextView
 
-    private lateinit var pages: List<View>
+    private lateinit var pages: List<ScrollView>
     private lateinit var navItems: List<View>
+    private var currentPage = PAGE_HOME
+    private var currentCategory = View.NO_ID
+    private val settingsCategories = mutableMapOf<Int, List<SettingsCategory>>()
+
+    private data class SettingsCategory(val entry: Button, val rows: List<View>)
 
     private lateinit var statusLeftRecycler: RecyclerView
     private lateinit var statusRightRecycler: RecyclerView
@@ -142,24 +145,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var backButton: View
     private val featureSectionBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
-            showPage(PAGE_FEATURES)
+            goBack()
         }
     }
     private lateinit var widgetFreeResizeSwitch: SwitchCompat
-    private lateinit var launcherFeatureSummary: TextView
-    private lateinit var systemUiFeatureSummary: TextView
-    private lateinit var frameworkFeatureSummary: TextView
-    private lateinit var openLauncherSettingsButton: Button
-    private lateinit var openSystemUiSettingsButton: Button
-    private lateinit var openLockScreenSettingsButton: Button
-    private lateinit var openFrameworkSettingsButton: Button
-    private lateinit var openMotoWidgetSettingsButton: Button
-    private val sectionRestartButtons = mutableListOf<Button>()
+    private val featureEntries = mutableMapOf<Int, View>()
     private lateinit var homeScopeSummary: TextView
     private lateinit var featureScopeSummary: TextView
     private lateinit var aboutScopeBody: TextView
-    private lateinit var launcherAppIcon: ImageView
-    private lateinit var systemUiAppIcon: ImageView
     private lateinit var logRefreshButton: Button
     private lateinit var logClearButton: Button
     private lateinit var logContent: TextView
@@ -358,6 +351,7 @@ class MainActivity : AppCompatActivity() {
 
         bindViews()
         bindNavigation()
+        bindSettingsCategories()
         bindAppearance()
         bindLayout()
         bindCoverDockSettings()
@@ -377,7 +371,10 @@ class MainActivity : AppCompatActivity() {
         bindActions()
         bindVersionLabels()
         updateOverview()
-        loadAppIcons()
+        showPage(
+            savedInstanceState?.getInt(STATE_CURRENT_PAGE, PAGE_HOME) ?: PAGE_HOME,
+            savedInstanceState?.getInt(STATE_CURRENT_CATEGORY, View.NO_ID) ?: View.NO_ID
+        )
         syncModulePrefs()
         if (settings.safeMode) forceErrorLogDump(showToast = false)
     }
@@ -407,19 +404,9 @@ class MainActivity : AppCompatActivity() {
         )
         backButton = findViewById(R.id.button_back)
         widgetFreeResizeSwitch = findViewById(R.id.switch_widget_free_resize)
-        launcherFeatureSummary = findViewById(R.id.text_launcher_feature_summary)
-        systemUiFeatureSummary = findViewById(R.id.text_systemui_feature_summary)
-        openLauncherSettingsButton = findViewById(R.id.button_open_launcher_settings)
-        openSystemUiSettingsButton = findViewById(R.id.button_open_systemui_settings)
-        openLockScreenSettingsButton = findViewById(R.id.button_open_lock_screen_settings)
-        openFrameworkSettingsButton = findViewById(R.id.button_open_framework_settings)
-        openMotoWidgetSettingsButton = findViewById(R.id.button_open_moto_widget_settings)
-        frameworkFeatureSummary = findViewById(R.id.text_framework_feature_summary)
         homeScopeSummary = findViewById(R.id.text_home_scope_summary)
         featureScopeSummary = findViewById(R.id.text_feature_scope_summary)
         aboutScopeBody = findViewById(R.id.text_about_scope_body)
-        launcherAppIcon = findViewById(R.id.icon_launcher_app)
-        systemUiAppIcon = findViewById(R.id.icon_systemui_app)
         logRefreshButton = findViewById(R.id.button_log_refresh)
         logClearButton = findViewById(R.id.button_log_clear)
         logContent = findViewById(R.id.text_log_content)
@@ -484,12 +471,10 @@ class MainActivity : AppCompatActivity() {
         coverDockHeightValue = findViewById(R.id.text_cover_dock_height_value)
         coverDockWidthValue = findViewById(R.id.text_cover_dock_width_value)
         coverDockSizeValue = findViewById(R.id.text_cover_dock_size_value)
-        softRebootButton = findViewById(R.id.button_soft_reboot)
         restartMenuButton = findViewById(R.id.button_restart_menu)
         statusText = findViewById(R.id.text_status)
         restartButton = findViewById(R.id.button_restart)
         clearCacheButton = findViewById(R.id.button_clear_cache)
-        restartSystemUiButton = findViewById(R.id.button_restart_systemui)
         appearanceShortcutButton = findViewById(R.id.button_appearance_shortcut)
         systemUiShortcutButton = findViewById(R.id.button_systemui_shortcut)
         backupButton = findViewById(R.id.button_backup_layout)
@@ -506,22 +491,53 @@ class MainActivity : AppCompatActivity() {
         navItems.forEachIndexed { index, item ->
             item.setOnClickListener { showPage(navPages[index]) }
         }
-        backButton.setOnClickListener { showPage(PAGE_FEATURES) }
+        backButton.setOnClickListener { goBack() }
         restartMenuButton.setOnClickListener { showRestartMenu() }
-        showPage(PAGE_HOME)
     }
 
-    /**
-     * Right-top app icon: anchored popup menu with all restart actions (root),
-     * styled like the ReSukiSU reference (dark rounded popup under the icon).
-     */
+    private fun bindSettingsCategories() {
+        for (page in listOf(PAGE_LAUNCHER, PAGE_SYSTEMUI, PAGE_LOCK_SCREEN, PAGE_FRAMEWORK)) {
+            val content = pages[page].getChildAt(0) as LinearLayout
+            val rows = (0 until content.childCount).map { content.getChildAt(it) }
+            settingsCategories[page] = rows.mapIndexedNotNull { index, row ->
+                if (row !is Button || row.tag != CATEGORY_ENTRY_TAG) return@mapIndexedNotNull null
+                row.setOnClickListener { showPage(page, row.id) }
+                SettingsCategory(row, rows.drop(index + 1).takeWhile { it.tag != CATEGORY_ENTRY_TAG })
+            }
+        }
+    }
+
+    private fun goBack() {
+        if (currentCategory != View.NO_ID) {
+            showPage(currentPage, focusEntry = currentCategory)
+        } else {
+            showPage(PAGE_FEATURES)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_CURRENT_PAGE, currentPage)
+        outState.putInt(STATE_CURRENT_CATEGORY, currentCategory)
+    }
+
     private fun showRestartMenu() {
         val popup = androidx.appcompat.widget.PopupMenu(this, restartMenuButton)
-        popup.menu.add(0, MENU_RESTART_LAUNCHER, 0, getString(R.string.restart_menu_launcher))
-        popup.menu.add(0, MENU_RESTART_SYSTEMUI, 1, getString(R.string.restart_menu_systemui))
-        popup.menu.add(0, MENU_SOFT_REBOOT, 2, getString(R.string.restart_menu_soft_reboot))
-        popup.menu.add(0, MENU_REBOOT_DEVICE, 3, getString(R.string.restart_menu_device))
-        popup.menu.add(0, MENU_CLEAR_CACHE, 4, getString(R.string.restart_menu_clear_cache))
+        fun addAction(id: Int, label: Int) = popup.menu.add(0, id, popup.menu.size(), label)
+
+        when (currentPage) {
+            PAGE_LAUNCHER -> addAction(MENU_RESTART_LAUNCHER, R.string.restart_button)
+            PAGE_SYSTEMUI, PAGE_LOCK_SCREEN -> addAction(MENU_RESTART_SYSTEMUI, R.string.restart_systemui_button)
+            PAGE_FRAMEWORK -> addAction(MENU_SOFT_REBOOT, R.string.button_soft_reboot)
+            PAGE_MOTO_WIDGET -> addAction(MENU_RESTART_MOTO_WIDGET, R.string.restart_moto_widget_button)
+            else -> {
+                addAction(MENU_RESTART_LAUNCHER, R.string.restart_menu_launcher)
+                addAction(MENU_RESTART_SYSTEMUI, R.string.restart_menu_systemui)
+                addAction(MENU_SOFT_REBOOT, R.string.restart_menu_soft_reboot)
+                addAction(MENU_REBOOT_DEVICE, R.string.restart_menu_device)
+                addAction(MENU_CLEAR_CACHE, R.string.restart_menu_clear_cache)
+            }
+        }
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 MENU_RESTART_LAUNCHER -> restartButton.performClick()
@@ -536,6 +552,11 @@ class MainActivity : AppCompatActivity() {
                     SOFT_REBOOT_COMMAND
                 )
 
+                MENU_RESTART_MOTO_WIDGET -> runRootAction(
+                    getString(R.string.status_restarting_moto_widget),
+                    RESTART_MOTO_WIDGET_COMMAND
+                )
+
                 MENU_REBOOT_DEVICE -> runRootAction(
                     getString(R.string.status_rebooting),
                     REBOOT_COMMAND
@@ -548,8 +569,18 @@ class MainActivity : AppCompatActivity() {
         popup.show()
     }
 
-    private fun showPage(index: Int) {
+    private fun showPage(index: Int, categoryId: Int = View.NO_ID, focusEntry: Int = View.NO_ID) {
         if (index !in pages.indices) return
+        currentPage = index
+        val categories = settingsCategories[index].orEmpty()
+        val selectedCategory = categories.firstOrNull { it.entry.id == categoryId }
+        currentCategory = selectedCategory?.entry?.id ?: View.NO_ID
+        categories.forEach { category ->
+            category.entry.visibility = if (selectedCategory == null) View.VISIBLE else View.GONE
+            category.rows.forEach { row ->
+                row.visibility = if (category === selectedCategory) View.VISIBLE else View.GONE
+            }
+        }
 
         pages.forEachIndexed { pageIndex, page ->
             page.visibility = if (pageIndex == index) View.VISIBLE else View.GONE
@@ -592,21 +623,40 @@ class MainActivity : AppCompatActivity() {
             R.string.page_lock_screen_subtitle,
             R.string.page_moto_widget_subtitle
         )
-        textPageTitle.setText(titles[index])
+        textPageTitle.text = selectedCategory?.entry?.text ?: getText(titles[index])
         textPageSubtitle.setText(subtitles[index])
+        textPageSubtitle.visibility = if (selectedCategory == null && index != PAGE_FEATURES) View.VISIBLE else View.GONE
+        backButton.contentDescription = getString(
+            if (selectedCategory == null) R.string.nav_features else titles[index]
+        )
 
-        (pages[index]).scrollTo(0, 0)
+        val page = pages[index]
+        page.scrollTo(0, 0)
+        if (focusEntry != View.NO_ID && !backButton.isInTouchMode) {
+            page.findViewById<View>(focusEntry)?.requestFocus()
+        }
         if (index == PAGE_LOG) {
             refreshLogs()
         }
     }
 
     private fun bindFeatures() {
-        openLauncherSettingsButton.setOnClickListener { showPage(PAGE_LAUNCHER) }
-        openSystemUiSettingsButton.setOnClickListener { showPage(PAGE_SYSTEMUI) }
-        openLockScreenSettingsButton.setOnClickListener { showPage(PAGE_LOCK_SCREEN) }
-        openFrameworkSettingsButton.setOnClickListener { showPage(PAGE_FRAMEWORK) }
-        openMotoWidgetSettingsButton.setOnClickListener { showPage(PAGE_MOTO_WIDGET) }
+        val list = findViewById<LinearLayout>(R.id.feature_menu_entries)
+        fun addEntry(page: Int, title: Int, summary: Int, icon: Int) {
+            val entry = layoutInflater.inflate(R.layout.item_feature_menu, list, false)
+            entry.findViewById<TextView>(R.id.feature_menu_title).setText(title)
+            entry.findViewById<TextView>(R.id.feature_menu_summary).setText(summary)
+            entry.findViewById<ImageView>(R.id.feature_menu_icon).setImageResource(icon)
+            entry.contentDescription = listOf(getText(title), getText(summary)).joinToString("\n")
+            entry.setOnClickListener { showPage(page) }
+            featureEntries[page] = entry
+            list.addView(entry)
+        }
+        addEntry(PAGE_LAUNCHER, R.string.feature_launcher_title, R.string.feature_launcher_desc, R.drawable.ic_nav_home)
+        addEntry(PAGE_SYSTEMUI, R.string.feature_systemui_title, R.string.feature_systemui_desc, R.drawable.ic_nav_systemui)
+        addEntry(PAGE_LOCK_SCREEN, R.string.section_lock_screen_title, R.string.feature_lock_screen_desc, R.drawable.ic_lock_screen)
+        addEntry(PAGE_FRAMEWORK, R.string.feature_framework_title, R.string.feature_framework_desc, R.drawable.ic_shield)
+        addEntry(PAGE_MOTO_WIDGET, R.string.section_moto_widget_title, R.string.page_moto_widget_subtitle, R.drawable.ic_clock)
         findViewById<SwitchCompat>(R.id.switch_moto_widget_clock_liquid_glass).apply {
             isChecked = settings.motoWidgetClockLiquidGlass
             setOnCheckedChangeListener { _, enabled -> settings.motoWidgetClockLiquidGlass = enabled }
@@ -616,7 +666,7 @@ class MainActivity : AppCompatActivity() {
     /**
      * The scope list is not hard-coded: [ScopeDetector] reads LSPosed's config
      * database and the hook log markers, so only scopes that are really hooked
-     * are shown. "設定を開く" is grayed out for apps whose hooks are not active.
+     * are shown. Entries stay readable and indicate when their scope is inactive.
      */
     private fun refreshScopeList() {
         if (!screenResumed || scopeLoading || isDestroyed) return
@@ -633,11 +683,7 @@ class MainActivity : AppCompatActivity() {
                 homeScopeSummary.text = getString(R.string.home_scope_summary)
                 featureScopeSummary.text = getString(R.string.feature_scope_summary)
                 aboutScopeBody.text = getString(R.string.about_scope_body)
-                setSettingsButtonState(openLauncherSettingsButton, true)
-                setSettingsButtonState(openSystemUiSettingsButton, true)
-                setSettingsButtonState(openLockScreenSettingsButton, true)
-                setSettingsButtonState(openFrameworkSettingsButton, true)
-                setSettingsButtonState(openMotoWidgetSettingsButton, true)
+                featureEntries.keys.forEach { setFeatureEntryState(it, true) }
                 return@detect
             }
 
@@ -658,33 +704,20 @@ class MainActivity : AppCompatActivity() {
                 )
             }
 
-            setSettingsButtonState(openLauncherSettingsButton, HookConfig.TARGET_PACKAGE in hooked)
-            setSettingsButtonState(openSystemUiSettingsButton, HookConfig.SYSTEM_UI_PACKAGE in hooked)
-            setSettingsButtonState(openLockScreenSettingsButton, HookConfig.SYSTEM_UI_PACKAGE in hooked)
-            setSettingsButtonState(openFrameworkSettingsButton, HookConfig.FRAMEWORK_PACKAGE in hooked)
-            setSettingsButtonState(openMotoWidgetSettingsButton, HookConfig.TARGET_PACKAGE in hooked)
+            setFeatureEntryState(PAGE_LAUNCHER, HookConfig.TARGET_PACKAGE in hooked)
+            setFeatureEntryState(PAGE_SYSTEMUI, HookConfig.SYSTEM_UI_PACKAGE in hooked)
+            setFeatureEntryState(PAGE_LOCK_SCREEN, HookConfig.SYSTEM_UI_PACKAGE in hooked)
+            setFeatureEntryState(PAGE_FRAMEWORK, HookConfig.FRAMEWORK_PACKAGE in hooked)
+            setFeatureEntryState(PAGE_MOTO_WIDGET, HookConfig.TARGET_PACKAGE in hooked)
         }
     }
 
-    private fun setSettingsButtonState(button: Button, hooked: Boolean) {
-        button.isEnabled = hooked
-        button.alpha = if (hooked) 1f else 0.4f
-    }
-
-    /** Shows the real installed app icon; keeps the vector when unavailable. */
-    private fun loadAppIcons() {
-        loadAppIcon(launcherAppIcon, HookConfig.TARGET_PACKAGE)
-        loadAppIcon(systemUiAppIcon, HookConfig.SYSTEM_UI_PACKAGE)
-        loadAppIcon(findViewById(R.id.icon_moto_widget_app), HookConfig.MOTO_WIDGET_PACKAGE)
-    }
-
-    private fun loadAppIcon(view: ImageView, packageName: String) {
-        val icon = runCatching { packageManager.getApplicationIcon(packageName) }.getOrNull() ?: return
-        runCatching {
-            view.imageTintList = null
-            view.setPadding(0, 0, 0, 0)
-            view.setImageDrawable(icon)
-        }
+    private fun setFeatureEntryState(page: Int, hooked: Boolean) {
+        val entry = featureEntries.getValue(page)
+        entry.isEnabled = hooked
+        val chevron = entry.findViewById<ImageView>(R.id.feature_menu_chevron)
+        chevron.setImageResource(if (hooked) R.drawable.ic_settings_chevron else R.drawable.ic_lock_screen)
+        entry.stateDescription = if (hooked) null else getString(R.string.feature_scope_inactive)
     }
 
     private fun bindLog() {
@@ -750,45 +783,6 @@ class MainActivity : AppCompatActivity() {
         textOverviewFolder.text = getString(
             if (settings.folderPreview3x3) R.string.value_on else R.string.value_off
         )
-        updateFeatureSummaries()
-    }
-
-    private fun updateFeatureSummaries() {
-        if (!::launcherFeatureSummary.isInitialized || !::systemUiFeatureSummary.isInitialized ||
-            !::frameworkFeatureSummary.isInitialized
-        ) {
-            return
-        }
-
-        val onOff = { value: Boolean ->
-            getString(if (value) R.string.value_on else R.string.value_off)
-        }
-
-        launcherFeatureSummary.text = getString(
-            R.string.feature_launcher_summary,
-            "${settings.gridColumns}×${settings.gridRows}",
-            settings.dockIcons,
-            onOff(settings.folderPreview3x3)
-        )
-
-        frameworkFeatureSummary.text = getString(
-            R.string.feature_framework_summary,
-            onOff(settings.disableFlagSecure),
-            onOff(settings.disableCameraSound),
-            onOff(settings.corepatchBypassSignatures),
-            onOff(settings.corepatchAllowDowngrade)
-        )
-
-        val orderCustom = settings.statusBarLeftOrder != HookConfig.DEFAULT_SB_LEFT_ORDER ||
-            settings.statusBarRightOrder != HookConfig.DEFAULT_SB_RIGHT_ORDER
-        systemUiFeatureSummary.text = getString(
-            R.string.feature_systemui_summary,
-            onOff(settings.sbShowSeconds),
-            onOff(settings.sbIosIcons),
-            getString(
-                if (orderCustom) R.string.feature_order_custom else R.string.feature_order_default
-            )
-        )
     }
 
     private fun bindAppearance() {
@@ -817,7 +811,6 @@ class MainActivity : AppCompatActivity() {
         widgetFreeResizeSwitch.isChecked = settings.widgetFreeResize
         widgetFreeResizeSwitch.setOnCheckedChangeListener { _, value ->
             settings.widgetFreeResize = value
-            updateFeatureSummaries()
         }
 
         val storedShape = settings.iconShape
@@ -834,7 +827,6 @@ class MainActivity : AppCompatActivity() {
                 id: Long
             ) {
                 settings.iconShape = shapes[position].key
-                updateFeatureSummaries()
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit
@@ -1088,44 +1080,42 @@ class MainActivity : AppCompatActivity() {
         sbShowSeconds.isChecked = settings.sbShowSeconds
         sbShowSeconds.setOnCheckedChangeListener { _, value ->
             settings.sbShowSeconds = value
-            updateFeatureSummaries()
+        }
+
+        findViewById<SwitchCompat>(R.id.switch_sb_hide_notification_icons).apply {
+            isChecked = settings.sbHideNotificationIcons
+            setOnCheckedChangeListener { _, enabled -> settings.sbHideNotificationIcons = enabled }
         }
 
         sbHideVolte.isChecked = settings.sbHideVolte
         sbHideVolte.setOnCheckedChangeListener { _, value ->
             settings.sbHideVolte = value
-            updateFeatureSummaries()
         }
 
         sbIosIcons.isChecked = settings.sbIosIcons
         sbIosIcons.setOnCheckedChangeListener { _, value ->
             settings.sbIosIcons = value
-            updateFeatureSummaries()
         }
 
         sbCustomPadding.isChecked = settings.sbEnableCustomPadding
         sbCustomPadding.setOnCheckedChangeListener { _, value ->
             settings.sbEnableCustomPadding = value
-            updateFeatureSummaries()
         }
 
         sbDisableFlagSecure.isChecked = settings.disableFlagSecure
         sbDisableFlagSecure.setOnCheckedChangeListener { _, value ->
             settings.disableFlagSecure = value
             syncModulePrefs()
-            updateFeatureSummaries()
         }
 
         ccSwapSliders.isChecked = settings.ccSwapSliders
         ccSwapSliders.setOnCheckedChangeListener { _, value ->
             settings.ccSwapSliders = value
-            updateFeatureSummaries()
         }
 
         ccIosConnectivity.isChecked = settings.ccIosConnectivity
         ccIosConnectivity.setOnCheckedChangeListener { _, value ->
             settings.ccIosConnectivity = value
-            updateFeatureSummaries()
         }
     }
 
@@ -1346,21 +1336,18 @@ class MainActivity : AppCompatActivity() {
         corepatchBypassSignatures.setOnCheckedChangeListener { _, value ->
             settings.corepatchBypassSignatures = value
             syncModulePrefs()
-            updateFeatureSummaries()
         }
 
         corepatchAllowDowngrade.isChecked = settings.corepatchAllowDowngrade
         corepatchAllowDowngrade.setOnCheckedChangeListener { _, value ->
             settings.corepatchAllowDowngrade = value
             syncModulePrefs()
-            updateFeatureSummaries()
         }
 
         corepatchBypassDigest.isChecked = settings.corepatchBypassDigest
         corepatchBypassDigest.setOnCheckedChangeListener { _, value ->
             settings.corepatchBypassDigest = value
             syncModulePrefs()
-            updateFeatureSummaries()
         }
 
         safeModeSwitch.isChecked = settings.safeMode
@@ -1368,11 +1355,6 @@ class MainActivity : AppCompatActivity() {
             settings.safeMode = value
             syncModulePrefs()
             forceErrorLogDump()
-            updateFeatureSummaries()
-        }
-
-        softRebootButton.setOnClickListener {
-            runRootAction(getString(R.string.status_soft_rebooting), SOFT_REBOOT_COMMAND)
         }
     }
 
@@ -1422,7 +1404,6 @@ class MainActivity : AppCompatActivity() {
         disableCameraSoundSwitch.setOnCheckedChangeListener { _, value ->
             settings.disableCameraSound = value
             syncModulePrefs()
-            updateFeatureSummaries()
         }
     }
 
@@ -1579,7 +1560,6 @@ class MainActivity : AppCompatActivity() {
         }
         settings.statusBarLeftOrder = statusLeftAdapter.keys().joinToString(",")
         settings.statusBarRightOrder = statusRightAdapter.keys().joinToString(",")
-        updateFeatureSummaries()
     }
 
     private fun moveStatusElementToOtherSide(element: StatusBarElement) {
@@ -1905,42 +1885,6 @@ class MainActivity : AppCompatActivity() {
                 settings.lastAppliedShape = settings.iconShape
             }
         }
-        restartSystemUiButton.setOnClickListener {
-            runRootAction(
-                getString(R.string.status_restarting_systemui),
-                RESTART_SYSTEMUI_COMMAND
-            )
-        }
-        bindSectionRestartButtons()
-    }
-
-    /** Keep a single restart action at the bottom of each feature page. */
-    private fun bindSectionRestartButtons() {
-        fun addPageRestart(page: Int, label: Int, action: () -> Unit) {
-            val content = (pages[page] as ViewGroup).getChildAt(0) as LinearLayout
-            val button = layoutInflater.inflate(R.layout.item_section_restart, content, false) as Button
-            button.apply {
-                setText(label)
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = (12 * resources.displayMetrics.density).toInt() }
-                setOnClickListener { action() }
-            }
-            content.addView(button)
-            sectionRestartButtons += button
-        }
-        addPageRestart(PAGE_LAUNCHER, R.string.restart_button) {
-            restartButton.performClick()
-        }
-        // SystemUI already has one restart button at the bottom in activity_main.xml.
-        addPageRestart(PAGE_LOCK_SCREEN, R.string.restart_systemui_button) {
-            restartSystemUiButton.performClick()
-        }
-        val motoRestart = findViewById<Button>(R.id.button_restart_moto_widget)
-        motoRestart.setOnClickListener {
-            runRootAction(getString(R.string.status_restarting_moto_widget), RESTART_MOTO_WIDGET_COMMAND)
-        }
-        sectionRestartButtons += motoRestart
     }
 
     private fun runRootAction(
@@ -1972,10 +1916,7 @@ class MainActivity : AppCompatActivity() {
     private fun setBusy(busy: Boolean) {
         restartButton.isEnabled = !busy
         clearCacheButton.isEnabled = !busy
-        restartSystemUiButton.isEnabled = !busy
-        softRebootButton.isEnabled = !busy
         restartMenuButton.isEnabled = !busy
-        sectionRestartButtons.forEach { it.isEnabled = !busy }
         backupButton.isEnabled = !busy
         restoreButton.isEnabled = !busy && selectedBackup != null
         backupSpinner.isEnabled = !busy
@@ -1985,6 +1926,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
+        private const val CATEGORY_ENTRY_TAG = "settings_category"
+        private const val STATE_CURRENT_PAGE = "current_page"
+        private const val STATE_CURRENT_CATEGORY = "current_category"
         private const val PAGE_HOME = 0
         private const val PAGE_FEATURES = 1
         private const val PAGE_LOG = 2
@@ -2015,6 +1959,7 @@ class MainActivity : AppCompatActivity() {
         private const val MENU_SOFT_REBOOT = 3
         private const val MENU_REBOOT_DEVICE = 4
         private const val MENU_CLEAR_CACHE = 5
+        private const val MENU_RESTART_MOTO_WIDGET = 6
 
         private const val REBOOT_COMMAND = "reboot"
 

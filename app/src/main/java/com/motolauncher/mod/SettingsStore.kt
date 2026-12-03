@@ -164,6 +164,11 @@ class SettingsStore(context: Context) {
             ?: HookConfig.DEFAULT_SB_SHOW_SECONDS
         set(value) = update(HookConfig.KEY_SB_SHOW_SECONDS, value)
 
+    var sbHideNotificationIcons: Boolean
+        get() = values[HookConfig.KEY_SB_HIDE_NOTIFICATION_ICONS] as? Boolean
+            ?: HookConfig.DEFAULT_SB_HIDE_NOTIFICATION_ICONS
+        set(value) = update(HookConfig.KEY_SB_HIDE_NOTIFICATION_ICONS, value)
+
     var sbHideBatteryPercent: Boolean
         get() = values[HookConfig.KEY_SB_HIDE_BATTERY_PERCENT] as? Boolean
             ?: HookConfig.DEFAULT_SB_HIDE_BATTERY_PERCENT
@@ -429,6 +434,7 @@ class SettingsStore(context: Context) {
             HookConfig.KEY_COVER_DOCK_WIDTH to HookConfig.DEFAULT_COVER_DOCK_WIDTH_PERCENT,
             HookConfig.KEY_COVER_DOCK_SIZE_PERCENT to HookConfig.DEFAULT_COVER_DOCK_SIZE_PERCENT,
             HookConfig.KEY_SB_SHOW_SECONDS to HookConfig.DEFAULT_SB_SHOW_SECONDS,
+            HookConfig.KEY_SB_HIDE_NOTIFICATION_ICONS to HookConfig.DEFAULT_SB_HIDE_NOTIFICATION_ICONS,
             HookConfig.KEY_SB_HIDE_BATTERY_PERCENT to HookConfig.DEFAULT_SB_HIDE_BATTERY_PERCENT,
             HookConfig.KEY_SB_HIDE_VOLTE to HookConfig.DEFAULT_SB_HIDE_VOLTE,
             HookConfig.KEY_SB_IOS_ICONS to HookConfig.DEFAULT_SB_IOS_ICONS,

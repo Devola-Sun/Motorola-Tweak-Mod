@@ -93,7 +93,7 @@
     <string name="feature_launcher_desc">Icon shape, labels, folders, home grid and widget resizing</string>
     <string name="feature_systemui_title">SystemUI</string>
     <string name="feature_systemui_package">com.android.systemui</string>
-    <string name="feature_systemui_desc">Status bar, notification bar ordering and control center</string>
+    <string name="feature_systemui_desc">Status bar, notifications and media, and control center</string>
     <string name="feature_open_settings">Open settings</string>
     <string name="feature_scope_title">LSPosed scope</string>
     <string name="feature_scope_summary">com.motorola.launcher3\ncom.android.systemui\nandroid</string>
@@ -198,6 +198,12 @@
 
     <!-- SystemUI -->
     <string name="section_systemui_title">Status bar</string>
+    <string name="pref_sb_hide_notification_icons_title">Hide notification icons</string>
+    <string name="pref_sb_hide_notification_icons_desc">Hides notification icons in the status bar only. Notifications are still available in the notification shade. Restart SystemUI after changing this setting.</string>
+    <string name="feature_scope_inactive">LSPosed scope is inactive</string>
+    <string name="section_launcher_widgets">Widgets</string>
+    <string name="section_framework_multitasking">Multitasking</string>
+    <string name="section_framework_system">System behavior</string>
     <string name="section_control_center_title">Control center</string>
     <string name="pref_cc_compact_layout_title">Move media card to the top row</string>
     <string name="pref_cc_compact_layout_desc">Places a square media card beside connectivity, with brightness on the left and volume on the right below it. The lower-left area contains flashlight and auto-rotate, with a two-tile-wide Bedtime mode button underneath.</string>
@@ -217,6 +223,8 @@
 
     <!-- Battery -->
     <string name="section_battery_title">Battery</string>
+    <string name="battery_group_display">Display</string>
+    <string name="battery_group_charging">Charging and temperature</string>
     <string name="battery_hint">Status bar changes apply after restarting SystemUI; charging control applies after a device reboot.</string>
     <string name="battery_icon_style_title">Battery icon</string>
     <string name="battery_icon_style_summary">Changes the status bar battery icon shape.</string>
@@ -278,7 +286,7 @@
     <string name="pref_cc_ios_connectivity_desc">A 2×2 grid of Wi-Fi, data, Bluetooth and airplane mode.</string>
 
     <!-- Status bar element order -->
-    <string name="section_status_bar_order_title">Notification bar order</string>
+    <string name="section_status_bar_order_title">Status bar order</string>
     <string name="status_bar_order_summary">Long press and drag to reorder. Use the ⇄ button to move items between groups.</string>
     <string name="status_bar_order_left">Left</string>
     <string name="status_bar_order_right">Right</string>

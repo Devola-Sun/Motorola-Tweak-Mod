@@ -92,7 +92,7 @@
     <string name="feature_launcher_desc">图标形状、标签、文件夹、桌面网格与小组件大小调整</string>
     <string name="feature_systemui_title">SystemUI</string>
     <string name="feature_systemui_package">com.android.systemui</string>
-    <string name="feature_systemui_desc">状态栏、通知栏排序与控制中心</string>
+    <string name="feature_systemui_desc">状态栏、通知和媒体、控制中心</string>
     <string name="feature_open_settings">打开设置</string>
     <string name="feature_scope_title">LSPosed 作用域</string>
     <string name="feature_scope_summary">com.motorola.launcher3\ncom.android.systemui\nandroid</string>
@@ -197,6 +197,12 @@
 
     <!-- SystemUI -->
     <string name="section_systemui_title">状态栏</string>
+    <string name="pref_sb_hide_notification_icons_title">隐藏通知图标</string>
+    <string name="pref_sb_hide_notification_icons_desc">仅隐藏状态栏中的通知图标，仍可在通知中心查看通知。更改此设置后请重启 SystemUI。</string>
+    <string name="feature_scope_inactive">LSPosed 作用域未启用</string>
+    <string name="section_launcher_widgets">小组件</string>
+    <string name="section_framework_multitasking">多任务</string>
+    <string name="section_framework_system">系统行为</string>
     <string name="section_control_center_title">控制中心</string>
     <string name="pref_cc_compact_layout_title">将媒体卡片移至顶部</string>
     <string name="pref_cc_compact_layout_desc">在连接卡片右侧放置正方形媒体卡片，下方排列亮度（左）和音量（右）滑块。左下区域上排为手电筒和自动旋转，下排为占两格宽的就寝模式按钮。</string>
@@ -216,6 +222,8 @@
 
     <!-- Battery -->
     <string name="section_battery_title">电池</string>
+    <string name="battery_group_display">显示</string>
+    <string name="battery_group_charging">充电与温度</string>
     <string name="battery_hint">状态栏显示更改在重启 SystemUI 后生效；充电控制在重启设备后生效。</string>
     <string name="battery_icon_style_title">电池图标</string>
     <string name="battery_icon_style_summary">更改状态栏电池图标形状。</string>
@@ -277,7 +285,7 @@
     <string name="pref_cc_ios_connectivity_desc">将 Wi-Fi、移动数据、蓝牙和飞行模式排列为 2×2 网格。</string>
 
     <!-- Status bar element order -->
-    <string name="section_status_bar_order_title">通知栏排序</string>
+    <string name="section_status_bar_order_title">状态栏排序</string>
     <string name="status_bar_order_summary">长按并拖动可更改顺序。使用 ⇄ 按钮可在左右分组之间移动。</string>
     <string name="status_bar_order_left">左侧</string>
     <string name="status_bar_order_right">右侧</string>

@@ -95,7 +95,7 @@
     <string name="feature_launcher_desc">Форма значков, подписи, папки, сетка рабочего стола и размер виджетов</string>
     <string name="feature_systemui_title">SystemUI</string>
     <string name="feature_systemui_package">com.android.systemui</string>
-    <string name="feature_systemui_desc">Строка состояния, порядок элементов панели уведомлений и центр управления</string>
+    <string name="feature_systemui_desc">Строка состояния, уведомления и медиа, центр управления</string>
     <string name="feature_open_settings">Открыть настройки</string>
     <string name="feature_scope_title">Область действия LSPosed</string>
     <string name="feature_scope_summary">com.motorola.launcher3\ncom.android.systemui\nandroid</string>
@@ -200,6 +200,12 @@
 
     <!-- SystemUI -->
     <string name="section_systemui_title">Строка состояния</string>
+    <string name="pref_sb_hide_notification_icons_title">Скрывать значки уведомлений</string>
+    <string name="pref_sb_hide_notification_icons_desc">Значки скрываются только в строке состояния. Уведомления по-прежнему доступны на панели уведомлений. После изменения настройки перезапустите SystemUI.</string>
+    <string name="feature_scope_inactive">Область действия LSPosed неактивна</string>
+    <string name="section_launcher_widgets">Виджеты</string>
+    <string name="section_framework_multitasking">Многозадачность</string>
+    <string name="section_framework_system">Поведение системы</string>
     <string name="section_control_center_title">Центр управления</string>
     <string name="pref_cc_compact_layout_title">Медиакарточка в верхнем ряду</string>
     <string name="pref_cc_compact_layout_desc">Размещает квадратную медиакарточку справа от карточки подключений, а ниже — яркость слева и громкость справа. Внизу слева находятся фонарик и автоповорот, под ними — кнопка режима сна шириной в две плитки.</string>
@@ -219,6 +225,8 @@
 
     <!-- Battery -->
     <string name="section_battery_title">Батарея</string>
+    <string name="battery_group_display">Отображение</string>
+    <string name="battery_group_charging">Зарядка и температура</string>
     <string name="battery_hint">Изменения строки состояния применяются после перезапуска SystemUI, управление зарядкой — после перезагрузки устройства.</string>
     <string name="battery_icon_style_title">Значок батареи</string>
     <string name="battery_icon_style_summary">Меняет форму значка батареи в строке состояния.</string>
@@ -280,7 +288,7 @@
     <string name="pref_cc_ios_connectivity_desc">Располагает Wi-Fi, мобильные данные, Bluetooth и режим полёта в сетке 2×2.</string>
 
     <!-- Status bar element order -->
-    <string name="section_status_bar_order_title">Порядок элементов панели уведомлений</string>
+    <string name="section_status_bar_order_title">Порядок элементов строки состояния</string>
     <string name="status_bar_order_summary">Удерживайте и перетаскивайте для изменения порядка. Кнопка ⇄ перемещает элемент между группами.</string>
     <string name="status_bar_order_left">Слева</string>
     <string name="status_bar_order_right">Справа</string>

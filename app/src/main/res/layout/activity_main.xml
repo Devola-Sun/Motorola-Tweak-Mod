@@ -14,19 +14,20 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp">
+        android:minHeight="64dp"
+        android:paddingStart="8dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="6dp">
 
         <ImageButton
             android:id="@+id/button_back"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="4dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/nav_features"
-            android:padding="9dp"
+            android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/app_text"
             android:visibility="gone" />
@@ -34,6 +35,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -41,10 +43,11 @@
                 android:id="@+id/text_page_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/page_home_title"
                 android:textColor="@color/app_text"
-                android:textSize="26sp" />
+                android:textSize="22sp" />
 
             <TextView
                 android:id="@+id/text_page_subtitle"
@@ -58,12 +61,14 @@
 
         <ImageButton
             android:id="@+id/button_restart_menu"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginStart="12dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/restart_menu_title"
-            android:src="@mipmap/ic_launcher" />
+            android:padding="12dp"
+            android:src="@drawable/ic_refresh"
+            app:tint="@color/app_text" />
     </LinearLayout>
 
     <FrameLayout
@@ -407,17 +412,14 @@
                 android:paddingEnd="20dp"
                 android:paddingBottom="28dp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_appearance"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_launcher_appearance"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_appearance" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -426,9 +428,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -436,7 +438,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -452,25 +454,21 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_hide_labels"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/hide_labels_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="16dp">
 
                         <TextView
@@ -496,20 +494,15 @@
                             android:spinnerMode="dropdown" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -517,7 +510,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -533,46 +526,64 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_folder_preview_3x3"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/folder_preview_3x3_title" />
                     </LinearLayout>
                 </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switch_folder_liquid_glass"
-                    style="@style/Widget.Moto.Switch"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:minHeight="48dp"
-                    android:text="@string/folder_liquid_glass_title"
-                    android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/folder_liquid_glass_summary"
-                    android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_main_dock"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/folder_liquid_glass_title"
+                            android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/folder_liquid_glass_summary"
+                            android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_folder_liquid_glass"
+                        style="@style/Widget.Moto.Switch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/folder_liquid_glass_title" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_launcher_main_dock"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_main_dock" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="8dp">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_main_dock_frost"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="match_parent"
@@ -581,54 +592,94 @@
                         android:text="@string/main_dock_frost_title"
                         android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
 
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switch_main_dock_liquid_glass"
-                        style="@style/Widget.Moto.Switch"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:minHeight="48dp"
-                        android:text="@string/main_dock_liquid_glass_title"
-                        android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+                        android:gravity="center_vertical"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingVertical="8dp">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="@string/main_dock_glass_summary"
-                        android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/main_dock_liquid_glass_title"
+                                android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/main_dock_glass_summary"
+                                android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_main_dock_liquid_glass"
+                            style="@style/Widget.Moto.Switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/main_dock_liquid_glass_title" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switch_widget_free_resize"
-                    style="@style/Widget.Moto.Switch"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:paddingTop="6dp"
-                    android:paddingBottom="6dp"
-                    android:text="@string/widget_free_resize_title"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/widget_free_resize_summary"
-                    android:textColor="@color/app_text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_cover_dock"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_launcher_widgets"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_launcher_widgets" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/widget_free_resize_title"
+                            android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/widget_free_resize_summary"
+                            android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_widget_free_resize"
+                        style="@style/Widget.Moto.Switch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/widget_free_resize_title" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_launcher_cover_dock"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_cover_dock" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -637,9 +688,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -647,7 +698,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -670,80 +721,131 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="18dp">
+                        android:paddingVertical="8dp">
 
-                        <androidx.appcompat.widget.SwitchCompat
-                            android:id="@+id/switch_cover_dock_floating_island"
-                            style="@style/Widget.Moto.Switch"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:minHeight="48dp"
-                            android:text="@string/cover_dock_floating_island_title"
-                            android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+                            android:gravity="center_vertical"
+                            android:minHeight="64dp"
+                            android:orientation="horizontal"
+                            android:paddingVertical="8dp">
 
-                        <TextView
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingEnd="16dp">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/cover_dock_floating_island_title"
+                                    android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="@string/cover_dock_floating_island_summary"
+                                    android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                            </LinearLayout>
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_cover_dock_floating_island"
+                                style="@style/Widget.Moto.Switch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/cover_dock_floating_island_title" />
+                        </LinearLayout>
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="@string/cover_dock_floating_island_summary"
-                            android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                            android:gravity="center_vertical"
+                            android:minHeight="64dp"
+                            android:orientation="horizontal"
+                            android:paddingVertical="8dp">
 
-                        <androidx.appcompat.widget.SwitchCompat
-                            android:id="@+id/switch_cover_dock_frost"
-                            style="@style/Widget.Moto.Switch"
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingEnd="16dp">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/cover_dock_frost_title"
+                                    android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="@string/cover_dock_frost_summary"
+                                    android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                            </LinearLayout>
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_cover_dock_frost"
+                                style="@style/Widget.Moto.Switch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/cover_dock_frost_title" />
+                        </LinearLayout>
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:minHeight="48dp"
-                            android:text="@string/cover_dock_frost_title"
-                            android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+                            android:gravity="center_vertical"
+                            android:minHeight="64dp"
+                            android:orientation="horizontal"
+                            android:paddingVertical="8dp">
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="@string/cover_dock_frost_summary"
-                            android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingEnd="16dp">
 
-                        <androidx.appcompat.widget.SwitchCompat
-                            android:id="@+id/switch_cover_dock_liquid_glass"
-                            style="@style/Widget.Moto.Switch"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:minHeight="48dp"
-                            android:text="@string/cover_dock_liquid_glass_title"
-                            android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/cover_dock_liquid_glass_title"
+                                    android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="@string/cover_dock_liquid_glass_summary"
-                            android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="@string/cover_dock_liquid_glass_summary"
+                                    android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                            </LinearLayout>
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_cover_dock_liquid_glass"
+                                style="@style/Widget.Moto.Switch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/cover_dock_liquid_glass_title" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -783,18 +885,13 @@
                             android:layout_marginTop="6dp" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -834,18 +931,13 @@
                             android:layout_marginTop="6dp" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -886,12 +978,10 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_layout"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_launcher_grid"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_layout" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -904,14 +994,12 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:minHeight="76dp"
                     android:orientation="horizontal"
-                    android:paddingStart="18dp"
+                    android:paddingStart="0dp"
                     android:paddingTop="12dp"
-                    android:paddingEnd="18dp"
+                    android:paddingEnd="0dp"
                     android:paddingBottom="12dp">
 
                     <LinearLayout
@@ -919,7 +1007,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
 
                         <TextView
                             android:layout_width="match_parent"
@@ -935,7 +1023,7 @@
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_square_grid_cells"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -946,17 +1034,15 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="8dp">
 
                         <LinearLayout
@@ -1000,18 +1086,13 @@
                             android:thumbTint="@color/brand_blue" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="8dp">
 
                         <LinearLayout
@@ -1055,18 +1136,13 @@
                             android:thumbTint="@color/brand_blue" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="8dp">
 
                         <LinearLayout
@@ -1132,26 +1208,23 @@
                 android:paddingEnd="20dp"
                 android:paddingBottom="28dp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_notification_media_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_systemui_notification_media"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_notification_media_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1164,7 +1237,7 @@
                             android:text="@string/pref_notification_media_frost_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_notification_media_frost"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -1175,17 +1248,15 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1198,7 +1269,7 @@
                             android:text="@string/pref_media_artwork_light_brightness_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_media_artwork_light_brightness"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -1209,18 +1280,16 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:minHeight="76dp"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1233,7 +1302,7 @@
                             android:text="@string/pref_notification_keep_silent_visible_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_notification_keep_silent_visible"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -1248,18 +1317,62 @@
                     android:text="@string/notification_media_frost_hint"
                     android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_systemui_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_systemui_status_bar"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_systemui_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:paddingStart="0dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/pref_sb_hide_notification_icons_title"
+                                android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/pref_sb_hide_notification_icons_desc"
+                                android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_sb_hide_notification_icons"
+                            android:saveEnabled="false"
+                            style="@style/Widget.Moto.Switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_sb_hide_notification_icons_title" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -1268,9 +1381,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="72dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1278,7 +1391,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1294,17 +1407,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_sb_show_seconds"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_sb_show_seconds_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1312,9 +1421,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="72dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1322,7 +1431,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1338,17 +1447,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_sb_hide_volte"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_sb_hide_volte_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1356,9 +1461,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="72dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1366,7 +1471,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1382,17 +1487,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_sb_ios_icons"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_sb_ios_icons_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1400,9 +1501,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="72dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1410,7 +1511,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1426,35 +1527,37 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_sb_custom_padding"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_sb_custom_padding_title" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_battery_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_systemui_battery"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_battery_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.Moto.SettingsHeading"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/battery_group_display" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="16dp">
 
                         <TextView
@@ -1480,18 +1583,13 @@
                             android:spinnerMode="dropdown" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="16dp">
 
                         <TextView
@@ -1522,15 +1620,19 @@
                         android:layout_height="1dp"
                         android:background="@color/app_outline" />
 
+                    <TextView
+                        style="@style/Widget.Moto.SettingsHeading"
+                        android:text="@string/battery_group_charging" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1538,7 +1640,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1554,25 +1656,21 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_battery_charge_limit"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/battery_charge_limit_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="16dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="16dp">
 
                         <LinearLayout
@@ -1623,20 +1721,15 @@
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1644,7 +1737,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1660,26 +1753,23 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_battery_disable_overheat"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/battery_disable_overheat_title" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_control_center_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_systemui_control_center"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_control_center_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -1688,9 +1778,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1698,7 +1788,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1721,17 +1811,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_cc_compact_layout"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_cc_compact_layout_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1739,9 +1825,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1749,7 +1835,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1772,19 +1858,20 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_cc_liquid_glass"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_cc_liquid_glass_title" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingStart="18dp"
-                        android:paddingEnd="18dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp"
                         android:paddingTop="10dp"
                         android:paddingBottom="10dp">
 
@@ -1819,20 +1906,15 @@
                             android:value="100" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1840,7 +1922,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1856,17 +1938,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_cc_swap_sliders"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_cc_swap_sliders_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1874,9 +1952,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="10dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="10dp">
 
                         <LinearLayout
@@ -1884,7 +1962,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -1900,20 +1978,19 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_cc_ios_connectivity"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_cc_ios_connectivity_title" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_status_bar_order_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_systemui_status_bar_order"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_status_bar_order_title" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -1926,8 +2003,6 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
                     android:paddingStart="10dp"
                     android:paddingTop="14dp"
@@ -1986,13 +2061,6 @@
                         android:text="@string/status_bar_order_reset" />
                 </LinearLayout>
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/button_restart_systemui"
-                    style="@style/Widget.Moto.Button.Primary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
-                    android:text="@string/restart_systemui_button" />
             </LinearLayout>
         </ScrollView>
 
@@ -2015,26 +2083,23 @@
                 android:paddingEnd="20dp"
                 android:paddingBottom="28dp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_lock_screen_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_lock_screen"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_lock_screen_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -2047,7 +2112,7 @@
                             android:text="@string/pref_lock_edge_camera_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_lock_edge_camera"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -2058,17 +2123,15 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -2081,7 +2144,7 @@
                             android:text="@string/pref_lock_media_compact_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_lock_media_compact"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -2089,27 +2152,23 @@
                         android:contentDescription="@string/pref_lock_media_compact_title" />
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_lock_clock_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_lock_clock"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_lock_clock_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -2122,7 +2181,7 @@
                             android:text="@string/pref_lock_icon_above_clock_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_lock_icon_above_clock"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -2133,17 +2192,15 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -2156,7 +2213,7 @@
                             android:text="@string/pref_lock_keep_large_clock_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_lock_keep_large_clock"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -2167,10 +2224,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -2206,17 +2261,15 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -2229,7 +2282,7 @@
                             android:text="@string/pref_lock_clock_liquid_glass_desc"
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_lock_clock_liquid_glass"
                         style="@style/Widget.Moto.Switch"
                         android:layout_width="wrap_content"
@@ -2244,20 +2297,16 @@
                     android:text="@string/lock_clock_hint"
                     android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_lock_pin_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_lock_pin"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_lock_pin_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -2268,7 +2317,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -2281,7 +2330,7 @@
                                 android:text="@string/pref_lock_pin_auto_confirm_desc"
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_lock_pin_auto_confirm"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
@@ -2308,18 +2357,14 @@
                     android:text="@string/lock_pin_hint"
                     android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_lock_shortcuts_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_lock_shortcuts"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_lock_shortcuts_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -2327,13 +2372,13 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:padding="18dp">
+                        android:paddingVertical="8dp">
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -2346,7 +2391,7 @@
                                 android:text="@string/pref_lock_shortcut_blur_desc"
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_lock_shortcut_blur"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
@@ -2361,7 +2406,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="18dp">
+                        android:paddingVertical="8dp">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -2410,463 +2455,46 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:fillViewport="true"
-            android:scrollbars="none"
             android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingStart="20dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="28dp">
+                android:paddingTop="4dp"
+                android:paddingBottom="24dp">
+
+                <LinearLayout
+                    android:id="@+id/feature_menu_entries"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@color/app_outline" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/features_intro"
-                    android:textColor="@color/app_text_secondary"
-                    android:textSize="13sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
-                            android:background="@drawable/bg_icon_blue"
-                            android:id="@+id/icon_launcher_app"
-                            android:contentDescription="@string/feature_launcher_title"
-                            android:padding="9dp"
-                            android:src="@drawable/ic_nav_home"
-                            app:tint="@color/app_text" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/feature_launcher_title"
-                                android:textColor="@color/app_text"
-                                android:textSize="18sp" />
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="monospace"
-                                android:text="@string/feature_launcher_package"
-                                android:textColor="@color/app_text_secondary"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill"
-                            android:fontFamily="sans-serif-medium"
-                            android:paddingStart="9dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="9dp"
-                            android:paddingBottom="4dp"
-                            android:text="@string/home_badge"
-                            android:textColor="@color/brand_blue"
-                            android:textSize="9sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/feature_launcher_desc"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/text_launcher_feature_summary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_value_chip"
-                        android:fontFamily="monospace"
-                        android:padding="10dp"
-                        android:textColor="@color/brand_blue"
-                        android:textSize="11sp" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/button_open_launcher_settings"
-                        style="@style/Widget.Moto.Button.Primary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/feature_open_settings" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
-                            android:background="@drawable/bg_icon_green"
-                            android:id="@+id/icon_systemui_app"
-                            android:contentDescription="@string/feature_systemui_title"
-                            android:padding="9dp"
-                            android:src="@drawable/ic_nav_systemui"
-                            app:tint="@color/app_text" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/feature_systemui_title"
-                                android:textColor="@color/app_text"
-                                android:textSize="18sp" />
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="monospace"
-                                android:text="@string/feature_systemui_package"
-                                android:textColor="@color/app_text_secondary"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill"
-                            android:fontFamily="sans-serif-medium"
-                            android:paddingStart="9dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="9dp"
-                            android:paddingBottom="4dp"
-                            android:text="@string/home_badge"
-                            android:textColor="@color/brand_blue"
-                            android:textSize="9sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/feature_systemui_desc"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/text_systemui_feature_summary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_value_chip"
-                        android:fontFamily="monospace"
-                        android:padding="10dp"
-                        android:textColor="@color/brand_blue"
-                        android:textSize="11sp" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/button_open_systemui_settings"
-                        style="@style/Widget.Moto.Button.Primary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/feature_open_settings" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
-                            android:background="@drawable/bg_icon_orange"
-                            android:contentDescription="@string/section_lock_screen_title"
-                            android:padding="9dp"
-                            android:src="@drawable/ic_lock_screen"
-                            app:tint="@color/app_text" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/section_lock_screen_title"
-                                android:textColor="@color/app_text"
-                                android:textSize="18sp" />
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="monospace"
-                                android:text="@string/feature_systemui_package"
-                                android:textColor="@color/app_text_secondary"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill"
-                            android:fontFamily="sans-serif-medium"
-                            android:paddingStart="9dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="9dp"
-                            android:paddingBottom="4dp"
-                            android:text="@string/home_badge"
-                            android:textColor="@color/brand_blue"
-                            android:textSize="9sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/feature_lock_screen_desc"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="12sp" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/button_open_lock_screen_settings"
-                        style="@style/Widget.Moto.Button.Primary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/feature_open_settings" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
-                            android:background="@drawable/bg_icon_purple"
-                            android:contentDescription="@string/feature_framework_title"
-                            android:padding="9dp"
-                            android:src="@drawable/ic_shield"
-                            app:tint="@color/app_text" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/feature_framework_title"
-                                android:textColor="@color/app_text"
-                                android:textSize="18sp" />
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="monospace"
-                                android:text="@string/feature_framework_package"
-                                android:textColor="@color/app_text_secondary"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill"
-                            android:fontFamily="sans-serif-medium"
-                            android:paddingStart="9dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="9dp"
-                            android:paddingBottom="4dp"
-                            android:text="@string/home_badge"
-                            android:textColor="@color/brand_blue"
-                            android:textSize="9sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/feature_framework_desc"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/text_framework_feature_summary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_value_chip"
-                        android:fontFamily="monospace"
-                        android:padding="10dp"
-                        android:textColor="@color/brand_blue"
-                        android:textSize="11sp" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/button_open_framework_settings"
-                        style="@style/Widget.Moto.Button.Primary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/feature_open_settings" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:id="@+id/icon_moto_widget_app"
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
-                            android:background="@drawable/bg_icon_blue"
-                            android:contentDescription="@string/section_moto_widget_title"
-                            android:padding="9dp"
-                            android:src="@drawable/ic_clock"
-                            app:tint="@color/app_text" />
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:fontFamily="sans-serif-medium"
-                            android:text="@string/section_moto_widget_title"
-                            android:textColor="@color/app_text"
-                            android:textSize="18sp" />
-                    </LinearLayout>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="monospace"
-                        android:text="@string/feature_moto_widget_package"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="11sp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/page_moto_widget_subtitle"
-                        android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/button_open_moto_widget_settings"
-                        style="@style/Widget.Moto.Button.Primary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/feature_open_settings" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="20dp"
+                    android:accessibilityHeading="true"
                     android:text="@string/feature_scope_title"
                     android:textAppearance="@style/TextAppearance.Moto.Section" />
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/text_feature_scope_summary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="monospace"
-                        android:lineSpacingExtra="3dp"
-                        android:id="@+id/text_feature_scope_summary"
-                        android:text="@string/feature_scope_summary"
-                        android:textColor="@color/brand_blue"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/feature_scope_hint"
-                        android:textColor="@color/app_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="20dp"
+                    android:text="@string/feature_scope_summary"
+                    android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
             </LinearLayout>
         </ScrollView>
 
@@ -2887,39 +2515,48 @@
                 android:paddingTop="8dp"
                 android:paddingEnd="20dp"
                 android:paddingBottom="28dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_moto_widget_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switch_moto_widget_clock_liquid_glass"
-                        style="@style/Widget.Moto.Switch"
+                    android:paddingVertical="8dp">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/moto_widget_clock_liquid_glass_title"
-                        android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/moto_widget_clock_liquid_glass_summary"
-                        android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        android:gravity="center_vertical"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/moto_widget_clock_liquid_glass_title"
+                                android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/moto_widget_clock_liquid_glass_summary"
+                                android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_moto_widget_clock_liquid_glass"
+                            style="@style/Widget.Moto.Switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/moto_widget_clock_liquid_glass_title" />
+                    </LinearLayout>
                 </LinearLayout>
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/button_restart_moto_widget"
-                    style="@style/Widget.Moto.Button.Secondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/restart_moto_widget_button" />
             </LinearLayout>
         </ScrollView>
 
@@ -2942,34 +2579,53 @@
                 android:paddingEnd="20dp"
                 android:paddingBottom="28dp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_framework_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_framework_multitasking"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_framework_multitasking" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
 
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switch_inner_snap"
-                        style="@style/Widget.Moto.Switch"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="48dp"
-                        android:text="@string/inner_snap_title" />
+                        android:gravity="center_vertical"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingVertical="8dp">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/inner_snap_desc"
-                        android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/inner_snap_title"
+                                android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/inner_snap_desc"
+                                android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_inner_snap"
+                            style="@style/Widget.Moto.Switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/inner_snap_title" />
+                    </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
@@ -2984,40 +2640,89 @@
                         android:layout_height="48dp"
                         android:contentDescription="@string/inner_snap_mode_title" />
 
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switch_inner_snap_double_tap"
-                        style="@style/Widget.Moto.Switch"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="48dp"
-                        android:text="@string/inner_snap_double_tap_title" />
+                        android:gravity="center_vertical"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingVertical="8dp">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/inner_snap_double_tap_desc"
-                        android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="16dp">
 
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switch_three_column"
-                        style="@style/Widget.Moto.Switch"
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/inner_snap_double_tap_title"
+                                android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/inner_snap_double_tap_desc"
+                                android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_inner_snap_double_tap"
+                            style="@style/Widget.Moto.Switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/inner_snap_double_tap_title" />
+                    </LinearLayout>
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:minHeight="48dp"
-                        android:text="@string/three_column_title" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/three_column_desc"
-                        android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        android:gravity="center_vertical"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="16dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/three_column_title"
+                                android:textAppearance="@style/TextAppearance.Moto.RowTitle" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/three_column_desc"
+                                android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_three_column"
+                            style="@style/Widget.Moto.Switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/three_column_title" />
+                    </LinearLayout>
                 </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/category_framework_system"
+                    style="@style/Widget.Moto.Category"
+                    android:text="@string/section_framework_system" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -3026,9 +2731,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3036,7 +2741,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3052,17 +2757,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_disable_flag_secure"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/disable_flag_secure_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -3070,9 +2771,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3080,7 +2781,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3103,20 +2804,15 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3124,7 +2820,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3140,17 +2836,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_corepatch_bypass_signatures"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_corepatch_bypass_signatures_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -3158,9 +2850,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3168,7 +2860,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3184,17 +2876,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_corepatch_allow_downgrade"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_corepatch_allow_downgrade_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -3202,9 +2890,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3212,7 +2900,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3228,17 +2916,13 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_corepatch_bypass_digest"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_corepatch_bypass_digest_title" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/app_outline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -3246,9 +2930,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3256,7 +2940,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3272,21 +2956,15 @@
                                 android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                         </LinearLayout>
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_safe_mode"
                             style="@style/Widget.Moto.Switch"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/pref_safe_mode_title" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/button_soft_reboot"
-                    style="@style/Widget.Moto.Button.Secondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="@string/button_soft_reboot" />
             </LinearLayout>
         </ScrollView>
 
@@ -3413,16 +3091,13 @@
                 android:paddingBottom="28dp">
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_language_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                    style="@style/Widget.Moto.SettingsHeading"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/section_language_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -3431,9 +3106,9 @@
                         android:gravity="center_vertical"
                         android:minHeight="76dp"
                         android:orientation="horizontal"
-                        android:paddingStart="18dp"
+                        android:paddingStart="0dp"
                         android:paddingTop="12dp"
-                        android:paddingEnd="18dp"
+                        android:paddingEnd="0dp"
                         android:paddingBottom="12dp">
 
                         <LinearLayout
@@ -3441,7 +3116,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
-                            android:paddingEnd="12dp">
+                            android:paddingEnd="16dp">
 
                             <TextView
                                 android:layout_width="match_parent"
@@ -3471,28 +3146,23 @@
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_updates_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                    style="@style/Widget.Moto.SettingsHeading"
+                    android:text="@string/section_updates_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
                     android:minHeight="76dp"
                     android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingEnd="12dp">
+                        android:paddingEnd="16dp">
 
                         <TextView
                             android:layout_width="match_parent"
@@ -3508,7 +3178,7 @@
                             android:textAppearance="@style/TextAppearance.Moto.RowSummary" />
                     </LinearLayout>
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switch_auto_update_check"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
@@ -3526,19 +3196,14 @@
                     android:text="@string/update_check_now" />
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_backup_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                    style="@style/Widget.Moto.SettingsHeading"
+                    android:text="@string/section_backup_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
 
                     <TextView
                         android:layout_width="match_parent"
@@ -3588,19 +3253,14 @@
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_actions_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                    style="@style/Widget.Moto.SettingsHeading"
+                    android:text="@string/section_actions_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
 
                     <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/button_clear_cache"
@@ -3621,19 +3281,14 @@
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/section_info_title"
-                    android:textAppearance="@style/TextAppearance.Moto.Section" />
+                    style="@style/Widget.Moto.SettingsHeading"
+                    android:text="@string/section_info_title" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:paddingVertical="8dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -3724,8 +3379,7 @@
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/app_surface"
-        android:elevation="12dp"
+        android:background="@color/app_navigation"
         android:orientation="horizontal"
         android:paddingStart="8dp"
         android:paddingTop="6dp"
@@ -3735,18 +3389,23 @@
         <LinearLayout
             android:id="@+id/nav_home"
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_nav_item"
+            android:background="?attr/selectableItemBackground"
             android:clickable="true"
+            android:contentDescription="@string/nav_home"
             android:focusable="true"
             android:gravity="center"
+            android:minHeight="60dp"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="56dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_item"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
                 android:src="@drawable/ic_nav_home"
                 app:tint="@color/nav_icon_tint" />
 
@@ -3755,26 +3414,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
                 android:text="@string/nav_home"
                 android:textColor="@color/nav_text_tint"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/nav_features"
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_nav_item"
+            android:background="?attr/selectableItemBackground"
             android:clickable="true"
+            android:contentDescription="@string/nav_features"
             android:focusable="true"
             android:gravity="center"
+            android:minHeight="60dp"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="56dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_item"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
                 android:src="@drawable/ic_grid"
                 app:tint="@color/nav_icon_tint" />
 
@@ -3783,26 +3448,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
                 android:text="@string/nav_features"
                 android:textColor="@color/nav_text_tint"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/nav_log"
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_nav_item"
+            android:background="?attr/selectableItemBackground"
             android:clickable="true"
+            android:contentDescription="@string/nav_log"
             android:focusable="true"
             android:gravity="center"
+            android:minHeight="60dp"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="56dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_item"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
                 android:src="@drawable/ic_log"
                 app:tint="@color/nav_icon_tint" />
 
@@ -3811,26 +3482,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
                 android:text="@string/nav_log"
                 android:textColor="@color/nav_text_tint"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/nav_more"
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_nav_item"
+            android:background="?attr/selectableItemBackground"
             android:clickable="true"
+            android:contentDescription="@string/nav_more"
             android:focusable="true"
             android:gravity="center"
+            android:minHeight="60dp"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="56dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_item"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
                 android:src="@drawable/ic_nav_more"
                 app:tint="@color/nav_icon_tint" />
 
@@ -3839,9 +3516,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:duplicateParentState="true"
+                android:importantForAccessibility="no"
                 android:text="@string/nav_more"
                 android:textColor="@color/nav_text_tint"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
