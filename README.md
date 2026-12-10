@@ -1,5 +1,9 @@
 # Moto Razr Mod
 
+> **⚠️ Project Status: Maintenance Mode (Development Ended)**
+> Active development and new feature additions have ended. An internal hinge component detached and punctured the inner display from the inside, and I have moved on from using this device. Only critical bug fixes will be addressed going forward.
+
+
 **Author / 製作者: Devola-Sun**
 
 Integrated LSPosed module for the Motorola RazrFold/Signature/Razr (Android 16 / API 36). One
