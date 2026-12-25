@@ -13,6 +13,9 @@ android {
     // YukiHookAPI 1.3.2 is published against API 37, so the module must compile
     // against 37. targetSdk intentionally stays at 36 (Android 16, the Razr ROM).
     compileSdk = 37
+    // AGP 8.13.2 resolves API 37 without minor as "android-37", whereas
+    // sdklib 31.13.2 registers platforms;android-37.0 as "android-37.0".
+    compileSdkMinor = 0
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
